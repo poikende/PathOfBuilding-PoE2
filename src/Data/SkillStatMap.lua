@@ -983,6 +983,9 @@ return function(mod, flag, skill)
 ["active_skill_physical_damage_+%_final"] = {
 	mod("PhysicalDamage", "MORE", nil),
 },
+["support_brutality_physical_damage_+%_final"] = {
+	mod("PhysicalDamage", "MORE", nil),
+},
 ["lightning_damage_+%"] = {
 	mod("LightningDamage", "INC", nil),
 },
