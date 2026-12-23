@@ -1733,6 +1733,8 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	local fontSizeBig = main.showFlavourText and 18 or 16
 	tooltip.center = true
 	tooltip.maxWidth = 800
+	-- Clear this first, as sockets and nodes without stats never reach the code that fills it
+	self.skillTooltip:Clear()
 	-- Appends the compare spec's jewel tooltip if it has a jewel in this socket
 	local function addCompareJewelSection(socket, withLabel)
 		local cJewel = self.compareSpec and self:GetCompareJewel(node.id)
@@ -2004,7 +2006,6 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 			addModInfoToTooltip(mNode, i, line, localIncEffect)
 		end
 		-- add child tooltip for skills
-		self.skillTooltip:Clear()
 		self.skillTooltip.maxWidth = 600
 		for _, mod in ipairs(mNode.finalModList or mNode.modList or {}) do
 			if mod.name == "ExtraSkill" then
