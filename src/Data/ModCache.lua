@@ -12152,7 +12152,7 @@ c["You and your Totems Regenerate 0.5% of maximum Life per second for each Summo
 c["You are Blind"]={{[1]={[1]={neg=true,type="Condition",var="CannotBeBlinded"},flags=0,keywordFlags=0,name="Condition:Blinded",type="FLAG",value=true}},nil}
 c["You are Blood-Soaked"]={nil,"Blood-Soaked "}
 c["You are Blood-Soaked Attacks that consume Blood-Soaked deal 3 to 6 Added Physical"]={nil,"Blood-Soaked Attacks that consume Blood-Soaked deal 3 to 6 Added Physical "}
-c["You are Cursed with Despair"]={{[1]={flags=0,keywordFlags=0,name="ExtraCurse",type="LIST",value={applyToPlayer=true,level=1,skillId="DespairPlayer"}}},nil}
+c["You are Cursed with Despair"]={{[1]={flags=0,keywordFlags=0,name="ExtraCurse",type="LIST",value={applyToPlayer=true,effectValue=-30,level=1,skillId="DespairPlayer"}}},nil}
 c["You are Immune to Bleeding"]={{[1]={flags=0,keywordFlags=0,name="BleedImmune",type="FLAG",value=true}},nil}
 c["You are Sand-Ingrained"]={nil,"Sand-Ingrained "}
 c["You are Unaffected by Chill while Dodge Rolling"]={nil,"Unaffected by Chill  "}

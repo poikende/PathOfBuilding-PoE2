@@ -3227,6 +3227,10 @@ function calcs.perform(env, skipEHP)
 				for _, mod in ipairs(gemModList) do
 					for _, tag in ipairs(mod) do
 						if tag.type == "GlobalEffect" and tag.effectType == "Curse" then
+							if value.effectValue then
+								mod = copyTable(mod, true)
+								mod.value = value.effectValue
+							end
 							t_insert(curseModList, mod)
 							break
 						end

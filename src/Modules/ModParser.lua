@@ -4516,6 +4516,8 @@ local specialModList = {
 	} end,
 	["you are cursed with level (%d+) (%D+)"] = function(num, _, name) return { mod("ExtraCurse", "LIST", { skillId = gemIdLookup[name], level = num, applyToPlayer = true }) } end,
 	["you are cursed with (%D+)"] = function(_, skill) return { mod("ExtraCurse", "LIST", { skillId = gemIdLookup[skill], level = 1, applyToPlayer = true }) } end,
+	-- The game's Despair keyword gives this value for a Despair with no level: "If not otherwise specified, Despair lowers Chaos Resistance by 30%"
+	["you are cursed with despair"] = { mod("ExtraCurse", "LIST", { skillId = "DespairPlayer", level = 1, effectValue = -30, applyToPlayer = true }) },
 	["you are cursed with (%D+), with (%d+)%% increased effect"] = function(_, skill, num) return {
 		mod("ExtraCurse", "LIST", { skillId = gemIdLookup[skill], level = 1, applyToPlayer = true }),
 		mod("CurseEffectOnSelf", "INC", tonumber(num), { type = "SkillName", skillName = string.gsub(" "..skill, "%W%l", string.upper):sub(2) }),
