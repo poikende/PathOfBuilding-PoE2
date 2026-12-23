@@ -971,15 +971,28 @@ function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 		local id = tonumber(skillId)
 		local node = id and tree.nodes[id]
 		if node and node.isMultipleChoiceVariant then
-			local matched = false
+			local importedStats = { }
+			for _, stat in ipairs(nodeInfo.stats or { }) do
+				importedStats[sanitiseText(escapeGGGString(stat))] = true
+			end
+			-- Some nodes give every option the same name, so prefer the option whose stats also match
+			local matchedOption
 			for _, option in ipairs(node.options) do
 				if option.dn == nodeInfo.name then
-					variantOverrides[id] = { variantEffectId = option.effectId }
-					matched = true
-					break
+					local statsMatch = true
+					for _, stat in ipairs(option.stats) do
+						statsMatch = statsMatch and importedStats[stat]
+					end
+					if statsMatch then
+						matchedOption = option
+						break
+					end
+					matchedOption = matchedOption or option
 				end
 			end
-			if not matched then
+			if matchedOption then
+				variantOverrides[id] = { variantEffectId = matchedOption.effectId }
+			else
 				ConPrintf("[ImportPassiveTreeAndJewels] Unknown variant '%s' for node %s", tostring(nodeInfo.name), tostring(skillId))
 			end
 		end
