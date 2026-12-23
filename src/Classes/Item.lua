@@ -3110,7 +3110,16 @@ function ItemClass:BuildModList()
 			skillVariants.ByrnabasTornadoColdPlayer = "ByrnabasTornadoLightningPlayer"
 		end
 	end
-	for _, skill in ipairs(baseList:List(nil, "ExtraSkill")) do
+	-- An item can grant the same skill on two lines, such as "Grants Skill: Level 18 Impurity" and "Grants Skill: Impurity".
+	-- The line without a level parses as level 1, so use the highest level regardless of line order.
+	local extraSkillList = baseList:List(nil, "ExtraSkill")
+	local highestSkillLevel = { }
+	for _, skill in ipairs(extraSkillList) do
+		if not skill.triggered then
+			highestSkillLevel[skill.skillId] = m_max(skill.level, highestSkillLevel[skill.skillId] or 0)
+		end
+	end
+	for _, skill in ipairs(extraSkillList) do
 		if skill.name ~= "Unknown" then
 			-- Preserve explicit levels while resolving ambiguous names such as Parry by item type.
 			local effect = displaySkills and data.skills[skill.skillId]
@@ -3119,7 +3128,7 @@ function ItemClass:BuildModList()
 			t_insert(self.grantedSkills, {
 				skillId = skillId,
 				legacySkillId = display and skillId ~= skill.skillId and skill.skillId or nil,
-				level = skill.level,
+				level = skill.triggered and skill.level or highestSkillLevel[skill.skillId],
 				noSupports = skill.noSupports,
 				noReservation = self.base and self.base.grantedSkillsHaveNoReservation or nil,
 				source = self.modSource,
