@@ -649,6 +649,11 @@ function calcs.buildOutput(build, mode)
 				end
 			end
 
+			-- Stacking Poisons use the enemy's Poison count for their average stack potential
+			if mod.name == "PoisonCanStack" then
+				addTo(env.enemyMultipliersUsed, "PoisonStacks", mod)
+			end
+
 			for _, tag in ipairs(mod) do
 				addTo(env.tagTypesUsed, tag.type, mod)
 				if tag.type == "IgnoreCond" then
