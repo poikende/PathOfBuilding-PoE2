@@ -1477,15 +1477,17 @@ function calcs.perform(env, skipEHP)
 	applyEnemyModifiers(env.enemy, true)
 
 	if enemyDB:Flag(env.player.mainSkill.skillCfg, "AbyssalWasted") then
-		local conditions = modDB:List(nil, "AbyssalWastingImpliesCondition")
-		for _, v in ipairs(conditions) do
+		local conditions = modDB:Tabulate("LIST", nil, "AbyssalWastingImpliesCondition")
+		for _, value in ipairs(conditions) do
+			local v = value.value
+			local source = value.mod.source
 			local conditionName = string.format("Condition:%s", v.condition)
 			if v.applyToEnemy then
-				enemyDB:NewMod(v.condition, "FLAG", true)
-				enemyDB:NewMod(conditionName, "FLAG", true)
+				enemyDB:NewMod(v.condition, "FLAG", true, source)
+				enemyDB:NewMod(conditionName, "FLAG", true, source)
 			else
-				modDB:NewMod(v.condition, "FLAG", true)
-				modDB:NewMod(conditionName, "FLAG", true)
+				modDB:NewMod(v.condition, "FLAG", true, source)
+				modDB:NewMod(conditionName, "FLAG", true, source)
 			end
 		end
 	end
