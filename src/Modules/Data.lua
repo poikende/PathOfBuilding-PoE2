@@ -1203,6 +1203,11 @@ for id, base in pairs(data.itemBases) do
 	for line in (base.implicit or ""):gmatch("[^\n]+") do
 		table.insert(base.implicitLines, line)
 	end
+	-- The exported data only marks these bases by their implicit, not by their socket counts
+	if base.implicit == "Bejewelled" then
+		base.socketLimit = 1
+		base.jewelSocketCount = 1
+	end
 	data.itemBasesByName[base.name] = data.itemBasesByName[base.name] or { }
 	table.insert(data.itemBasesByName[base.name], base)
 end
