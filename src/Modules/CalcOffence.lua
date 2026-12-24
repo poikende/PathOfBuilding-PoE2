@@ -1454,6 +1454,11 @@ function calcs.offence(env, actor, activeSkill)
 		modDB:NewMod("DPS", "MORE", detonateTwice, "Grenade Activate Twice")
 	end
 
+	if activeSkill.skillTypes[SkillType.Fragment] then
+		local detonateTwice = m_min(skillModList:Sum("BASE", skillCfg, "FragmentDetonateTwice"), 100)
+		skillModList:NewMod("DPS", "MORE", detonateTwice, "Fragment Detonate Twice")
+	end
+
 	-- Dual wield DPS multiplier
 	if skillFlags.bothWeaponAttack and skillData.doubleHitsWhenDualWielding then
 		skillModList:NewMod("DPS", "MORE", 100, "Hits with both weapons")
@@ -1708,6 +1713,21 @@ function calcs.offence(env, actor, activeSkill)
 
 			local baseStrikeCount = 1
 			output.StrikeTargets = baseStrikeCount + skillModList:Sum("BASE", skillCfg, "AdditionalStrikeTarget")
+		end
+	end
+	-- Calculated before area of effect, which can scale with detonation time
+	if activeSkill.skillTypes[SkillType.DetonatesAfterTime] then
+		local base = activeSkill.skillModList:Sum("BASE", skillCfg, "DetonationTime")
+		local inc, more = calcLib.mods(skillModList, skillCfg, "DetonationTime")
+		output.DetonationTime = base * inc * more
+		if breakdown then
+			breakdown.DetonationTime = { }
+			breakdown.multiChain(breakdown.DetonationTime, {
+				base = { "%.2fs ^8(base)", base },
+				{ "%.2f ^8(increased/reduced detonation time)", inc },
+				{ "%.2f ^8(more/less detonation time)", more },
+				total = s_format("= %.2fs", output.DetonationTime),
+			})
 		end
 	end
 	if skillFlags.area or skillData.radius or (skillFlags.mine and activeSkill.skillTypes[SkillType.Aura]) then
@@ -2353,18 +2373,6 @@ function calcs.offence(env, actor, activeSkill)
 	end
 
 	if activeSkill.skillTypes[SkillType.DetonatesAfterTime] then
-		local base = activeSkill.skillModList:Sum("BASE", skillCfg, "DetonationTime")
-		local inc, more = calcLib.mods(skillModList, skillCfg, "DetonationTime")
-		output.DetonationTime = base * inc * more
-		if breakdown then
-			breakdown.DetonationTime = { }
-			breakdown.multiChain(breakdown.DetonationTime, {
-				base = { "%.2fs ^8(base)", base },
-				{ "%.2f ^8(increased/reduced detonation time)", inc },
-				{ "%.2f ^8(more/less detonation time)", more },
-				total = s_format("= %.2fs", output.DetonationTime),
-			})
-		end
 		-- Limit on the active patches that each detonate once (e.g. Earthquake's Jagged Ground), "+X to Limit" included
 		if skillData.hitRateLimitedByDetonation then
 			local baseLimit = skillModList:Sum("BASE", skillCfg, "ActiveEarthquakeLimit")

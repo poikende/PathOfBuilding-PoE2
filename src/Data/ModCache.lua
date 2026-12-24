@@ -8847,25 +8847,21 @@ c["Fork an additional time Chain an additional time"]={nil,"Fork an additional t
 c["Fork an additional time Chain an additional time Chain from Terrain an additional time"]={nil,"Fork an additional time Chain an additional time Chain from Terrain an additional time "}
 c["Fork an additional time Chain an additional time Chain from Terrain an additional time Cannot collide with targets"]={nil,"Fork an additional time Chain an additional time Chain from Terrain an additional time Cannot collide with targets "}
 c["Found Magic Items drop Identified"]={nil,"Found Magic Items drop Identified "}
-c["Fragment Skills deal 10% increased Damage"]={nil,"Fragment Skills deal 10% increased Damage "}
-c["Fragment Skills deal 13% increased Damage"]={nil,"Fragment Skills deal 13% increased Damage "}
-c["Fragment Skills deal 50% increased Damage"]={nil,"Fragment Skills deal 50% increased Damage "}
-c["Fragment Skills deal 50% increased Damage Fragment Skills have 30% increased Detonation Time"]={nil,"Fragment Skills deal 50% increased Damage Fragment Skills have 30% increased Detonation Time "}
-c["Fragment Skills fire 1 additional Projectiles"]={nil,"Fragment Skills fire 1 additional Projectiles "}
-c["Fragment Skills fire 3 additional Projectiles if no Fragments have been triggered Recently"]={nil,"Fragment Skills fire 3 additional Projectiles if no Fragments have been triggered Recently "}
-c["Fragment Skills fire 3 additional Projectiles if no Fragments have been triggered Recently Fragment Skills have 25% increased Freeze Buildup"]={nil,"Fragment Skills fire 3 additional Projectiles if no Fragments have been triggered Recently Fragment Skills have 25% increased Freeze Buildup "}
-c["Fragment Skills have 10% increased Area of Effect per second of Detonation Time"]={nil,"Fragment Skills have 10% increased Area of Effect per second of Detonation Time "}
-c["Fragment Skills have 10% increased Detonation Time"]={nil,"Fragment Skills have 10% increased Detonation Time "}
-c["Fragment Skills have 10% reduced Detonation Time"]={nil,"Fragment Skills have 10% reduced Detonation Time "}
-c["Fragment Skills have 15% increased Freeze Buildup"]={nil,"Fragment Skills have 15% increased Freeze Buildup "}
-c["Fragment Skills have 25% increased Freeze Buildup"]={nil,"Fragment Skills have 25% increased Freeze Buildup "}
-c["Fragment Skills have 30% increased Detonation Time"]={nil,"Fragment Skills have 30% increased Detonation Time "}
-c["Fragment Skills have 30% reduced Detonation Time"]={nil,"Fragment Skills have 30% reduced Detonation Time "}
-c["Fragment Skills have 30% reduced Detonation Time Fragment Skills fire 1 additional Projectiles"]={nil,"Fragment Skills have 30% reduced Detonation Time Fragment Skills fire 1 additional Projectiles "}
-c["Fragment Skills have 35% increased Freeze Buildup"]={nil,"Fragment Skills have 35% increased Freeze Buildup "}
-c["Fragment Skills have 35% increased Freeze Buildup Damage Penetrates 10% of Enemy Elemental Resistances while Shapeshifted"]={{[1]={[1]={type="Condition",var="Shapeshifted"},flags=0,keywordFlags=0,name="ElementalPenetration",type="BASE",value=10}},"Fragment Skills have 35% increased  Damage    "}
-c["Fragment Skills have 8% increased Area of Effect"]={nil,"Fragment Skills have 8% increased Area of Effect "}
-c["Fragments have a 20% chance to Detonate a second time"]={nil,"Fragments have a 20% chance to Detonate a second time "}
+c["Fragment Skills deal 10% increased Damage"]={{[1]={[1]={skillType=313,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=10}},nil}
+c["Fragment Skills deal 13% increased Damage"]={{[1]={[1]={skillType=313,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=13}},nil}
+c["Fragment Skills deal 50% increased Damage"]={{[1]={[1]={skillType=313,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=50}},nil}
+c["Fragment Skills fire 1 additional Projectiles"]={{[1]={[1]={skillType=313,type="SkillType"},flags=0,keywordFlags=0,name="ProjectileCount",type="BASE",value=1}},nil}
+c["Fragment Skills fire 3 additional Projectiles if no Fragments have been triggered Recently"]={{[1]={[1]={skillType=313,type="SkillType"},[2]={neg=true,type="Condition",var="TriggeredFragmentRecently"},flags=0,keywordFlags=0,name="ProjectileCount",type="BASE",value=3}},nil}
+c["Fragment Skills have 10% increased Area of Effect per second of Detonation Time"]={{[1]={[1]={skillType=313,type="SkillType"},[2]={stat="DetonationTime",type="PerStat"},flags=0,keywordFlags=0,name="AreaOfEffect",type="INC",value=10}},nil}
+c["Fragment Skills have 10% increased Detonation Time"]={{[1]={[1]={skillType=313,type="SkillType"},flags=0,keywordFlags=0,name="DetonationTime",type="INC",value=10}},nil}
+c["Fragment Skills have 10% reduced Detonation Time"]={{[1]={[1]={skillType=313,type="SkillType"},flags=0,keywordFlags=0,name="DetonationTime",type="INC",value=-10}},nil}
+c["Fragment Skills have 15% increased Freeze Buildup"]={{[1]={[1]={skillType=313,type="SkillType"},flags=0,keywordFlags=0,name="EnemyFreezeBuildup",type="INC",value=15}},nil}
+c["Fragment Skills have 25% increased Freeze Buildup"]={{[1]={[1]={skillType=313,type="SkillType"},flags=0,keywordFlags=0,name="EnemyFreezeBuildup",type="INC",value=25}},nil}
+c["Fragment Skills have 30% increased Detonation Time"]={{[1]={[1]={skillType=313,type="SkillType"},flags=0,keywordFlags=0,name="DetonationTime",type="INC",value=30}},nil}
+c["Fragment Skills have 30% reduced Detonation Time"]={{[1]={[1]={skillType=313,type="SkillType"},flags=0,keywordFlags=0,name="DetonationTime",type="INC",value=-30}},nil}
+c["Fragment Skills have 35% increased Freeze Buildup"]={{[1]={[1]={skillType=313,type="SkillType"},flags=0,keywordFlags=0,name="EnemyFreezeBuildup",type="INC",value=35}},nil}
+c["Fragment Skills have 8% increased Area of Effect"]={{[1]={[1]={skillType=313,type="SkillType"},flags=0,keywordFlags=0,name="AreaOfEffect",type="INC",value=8}},nil}
+c["Fragments have a 20% chance to Detonate a second time"]={{[1]={[1]={skillType=313,type="SkillType"},flags=0,keywordFlags=0,name="FragmentDetonateTwice",type="BASE",value=20}},nil}
 c["Freeze you inflict can be Consumed +1 times before being removed"]={nil,"Freeze you inflict can be Consumed +1 times before being removed "}
 c["Freeze you inflict can be Consumed +1 times before being removed Adds 9 to 15 Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="ColdMin",type="BASE",value=9},[2]={flags=0,keywordFlags=0,name="ColdMax",type="BASE",value=15}},"Freeze you inflict can be Consumed +1 times before being removed  "}
 c["Freeze you inflict with Hazards can be Consumed an additional time"]={nil,"Freeze you inflict with Hazards can be Consumed an additional time "}
@@ -10003,11 +9999,11 @@ c["Heist Chests have 25% chance to contain nothing"]={nil,"Heist Chests have 25%
 c["Heist Chests have a 100% chance to Duplicate their contents"]={nil,"Heist Chests have a 100% chance to Duplicate their contents "}
 c["Herald Skills deal 100% increased Damage"]={{[1]={[1]={skillType=52,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=100}},nil}
 c["Herald Skills deal 20% increased Damage"]={{[1]={[1]={skillType=52,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20}},nil}
-end)();(function()
 c["Herald Skills deal 30% increased Damage"]={{[1]={[1]={skillType=52,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=30}},nil}
 c["Herald Skills deal 65% increased Damage"]={{[1]={[1]={skillType=52,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=65}},nil}
 c["Herald Skills deal 75% increased Damage"]={{[1]={[1]={skillType=52,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=75}},nil}
 c["Herald Skills have 25% increased Area of Effect"]={{[1]={[1]={skillType=52,type="SkillType"},flags=0,keywordFlags=0,name="AreaOfEffect",type="INC",value=25}},nil}
+end)();(function()
 c["Herald of Agony has 35% increased Mana Reservation Efficiency"]={nil,"Herald of Agony has 35% increased Mana Reservation Efficiency "}
 c["Herald of Agony has 50% increased Buff Effect"]={nil,"Herald of Agony has 50% increased Buff Effect "}
 c["Herald of Ash has 35% increased Mana Reservation Efficiency"]={{[1]={[1]={includeTransfigured=true,skillName="Herald of Ash",type="SkillName"},flags=0,keywordFlags=0,name="ManaReservationEfficiency",type="INC",value=35}},nil}
