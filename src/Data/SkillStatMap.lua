@@ -2697,6 +2697,21 @@ return function(mod, flag, skill)
 ["totem_damage_+%"] = {
 	mod("Damage", "INC", nil, 0, KeywordFlag.Totem),
 },
+["skill_shade_base_maximum_life"] = {
+	skill("shadeLife", nil),
+},
+["shade_maximum_life_+%"] = {
+	mod("ShadeLife", "INC", nil),
+},
+["support_shade_maximum_life_+%_final"] = {
+	mod("ShadeLife", "MORE", nil),
+},
+["shade_duration_+%"] = {
+	mod("ShadeDuration", "INC", nil),
+},
+["apply_modifiers_to_damage_with_shades"] = {
+	flag("Condition:ShadeDamageApplies"),
+},
 ["totem_life_+%"] = {
 	mod("TotemLife", "INC", nil),
 },

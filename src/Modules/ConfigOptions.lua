@@ -1013,6 +1013,17 @@ Huge sets the radius to 11.
 	{ var = "multiplierBuriedBladesInPresence", type = "count", label = "# of Buried Blades in your Presence:", ifMult = "BuriedBladesInPresence", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:BuriedBladesInPresence", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "multiplierShade", type = "count", label = "# of Shades:", ifMult = "Shade", tooltip = "The number of Shades is capped at your Shade Limit.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:Shade", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
+	{ var = "conditionEchoedByShade", type = "check", label = "Show damage of a Shade's Echo?", ifCond = "UsedByShade", tooltip = "Shades Echo your Ambushing Melee Attacks, dealing 50% less damage.\nThis shows the damage of one Echo instead of your own Hit, and applies your modifiers to damage with Shades.\nSkills that Shades perform themselves, such as Shade Dash, always apply those modifiers.", apply = function(val, modList, enemyModList)
+		local isMelee = { type = "SkillType", skillType = SkillType.Melee }
+		local isAttack = { type = "SkillType", skillType = SkillType.Attack }
+		local notProxy = { type = "SkillType", skillType = SkillType.UsedByProxy, neg = true }
+		local notShadeSkill = { type = "SkillName", skillNameList = { "Shade Dash", "Backstab" }, neg = true }
+		modList:NewMod("Condition:UsedByShade", "FLAG", true, "Config", { type = "Condition", var = "Combat" }, isMelee, isAttack, notProxy, notShadeSkill)
+		modList:NewMod("Damage", "MORE", -50, "Shade Echo", { type = "Condition", var = "Combat" }, isMelee, isAttack, notProxy, notShadeSkill)
+	end },
 	{ var = "multiplierNearbyCorpse", type = "count", label = "# of Nearby Corpses:", ifMult = "NearbyCorpse", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:NearbyCorpse", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
@@ -1924,6 +1935,10 @@ Huge sets the radius to 11.
 	end },
 	{ var = "enemyCriticalWeaknessStacks", type = "countAllowZero", label = "Critical Weakness stacks:", ifOption = "conditionEnemyCriticalWeakness", tooltip = "Each stack adds +1% to Total Critical Hit Chance against the enemy, up to 10 stacks.", defaultPlaceholderState = 10, apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("SelfCritChance", "BASE", m_max(m_min(val, 10), 0), "Critical Weakness", { type = "Condition", var = "ApplyCriticalWeakness" })
+	end },
+	{ var = "conditionEnemyHaunted", type = "check", label = "Is the enemy Haunted?", ifFlag = "ApplyHaunted", tooltip = s_format("Damaging Ailments inflicted on Haunted enemies deal %d%% more damage.", data.gameConstants["HauntedMoreDamagingAilmentEffectOnSelf"]), apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Condition:Haunted", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+		modList:NewMod("AilmentMagnitude", "MORE", data.gameConstants["HauntedMoreDamagingAilmentEffectOnSelf"], "Haunted", 0, bit.bor(KeywordFlag.Bleed, KeywordFlag.Poison, KeywordFlag.Ignite), { type = "ActorCondition", actor = "enemy", var = "Haunted" })
 	end },
 	{ var = "conditionEnemyCoveredInAsh", type = "check", label = "Is the enemy covered in Ash?", tooltip = "Covered in Ash applies the following to the enemy:\n\t20% increased ^xB97123Fire ^7Damage taken\n\t20% less Movement Speed", apply = function(val, modList, enemyModList)
 		modList:NewMod("CoveredInAshEffect", "BASE", 20, "Covered in Ash")

@@ -2137,6 +2137,26 @@ function calcs.offence(env, actor, activeSkill)
 			breakdown.TotemArmour = breakdown.mod(skillModList, skillCfg, "TotemArmour")
 		end
 	end
+	if skillData.shadeLife then
+		output.ShadeLimit = skillModList:Sum("BASE", skillCfg, "Multiplier:ShadeLimit")
+		local shadeLifeMod = calcLib.mod(skillModList, skillCfg, "ShadeLife")
+		output.ShadeLife = round(skillData.shadeLife * shadeLifeMod)
+		local shadeDurationBase = data.gameConstants["BaseShadeLifetimeMs"] / 1000 + skillModList:Sum("BASE", skillCfg, "ShadeDuration")
+		local shadeDurationMod = m_max(calcLib.mod(skillModList, skillCfg, "Duration", "PrimaryDuration", "ShadeDuration"), 0)
+		output.ShadeDuration = shadeDurationBase * shadeDurationMod
+		if breakdown then
+			breakdown.ShadeLife = {
+				s_format("%d ^8(base Shade life)", skillData.shadeLife),
+				s_format("x %.2f ^8(Shade life modifier)", shadeLifeMod),
+				s_format("= %d", output.ShadeLife),
+			}
+			breakdown.ShadeDuration = {
+				s_format("%.2fs ^8(base)", shadeDurationBase),
+				s_format("x %.4f ^8(duration modifier)", shadeDurationMod),
+				s_format("= %.2fs", output.ShadeDuration),
+			}
+		end
+	end
 	if skillFlags.brand then
 		output.BrandAttachmentRange = data.misc.BrandAttachmentRangeBase * calcLib.mod(skillModList, skillCfg, "BrandAttachmentRange")
 		output.BrandAttachmentRangeMetre = output.BrandAttachmentRange / 10
