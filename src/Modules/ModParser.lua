@@ -910,6 +910,11 @@ local modNameList = {
 	-- Other negative effects
 	["to daze"] = "DazeChance",
 	["to inflict daze"] = "DazeChance",
+	["daze duration"] = "EnemyDazeDuration",
+	["magnitude of daze"] = "EnemyDazeMagnitude",
+	["electrocution duration"] = "EnemyElectrocuteDuration",
+	["pin duration"] = "EnemyPinDuration",
+	["hinder duration"] = "EnemyHinderDuration",
 	-- Build-up effects
 	["electrocute buildup"] = "EnemyElectrocuteBuildup",
 	["stun buildup"] = "EnemyHeavyStunBuildup",
@@ -3674,6 +3679,7 @@ local specialModList = {
 	["hits can't be evaded"] = { flag("CannotBeEvaded", { type = "Condition", var = "{Hand}Attack" }) },
 	["always hits"] = { flag("CannotBeEvaded", { type = "Condition", var = "{Hand}Attack" }) },
 	["causes bleeding on hit"] = { mod("BleedChance", "BASE", 100, { type = "Condition", var = "{Hand}Attack" }) },
+	["(%d+)%% chance to hinder enemies on hit with spells"] = function(num) return { mod("HinderChance", "BASE", num, nil, ModFlag.Spell) } end,
 	["dazes on hit"] = { mod("DazeChance", "BASE", 100, { type = "Condition", var = "{Hand}Attack" }) },
 	["poisonous hit"] = { mod("PoisonChance", "BASE", 100, { type = "Condition", var = "{Hand}Attack" }) },
 	["attacks with this weapon deal double damage"] = { mod("DoubleDamageChance", "BASE", 100, nil, ModFlag.Hit, { type = "Condition", var = "{Hand}Attack" }, { type = "SkillType", skillType = SkillType.Attack }) },

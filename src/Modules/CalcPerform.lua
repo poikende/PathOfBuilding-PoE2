@@ -977,6 +977,9 @@ local function doActorMisc(env, actor)
 				modDB:NewMod("Evasion", "MORE", m_floor(baseBlind * effect), "Blind")
 			end
 		end
+		if modDB:Flag(nil, "Condition:Dazed") then
+			modDB:NewMod("HeavyStunBuildup", "MORE", data.misc.DazeStunBuildup * calcLib.mod(enemyDB, nil, "EnemyDazeMagnitude"), "Daze")
+		end
 		-- The enemy's Chill is applied with the other non-damaging ailments
 		if modDB:Flag(nil, "Chill") and actor ~= env.enemy then
 			local ailmentData = data.nonDamagingAilment

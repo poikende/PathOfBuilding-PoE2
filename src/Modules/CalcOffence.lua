@@ -6136,6 +6136,35 @@ function calcs.offence(env, actor, activeSkill)
 		end
 
 
+		-- Calculate durations of debuffs with a fixed base duration, if this skill can inflict them
+		for debuff, durationBase in pairs(data.debuffBaseDurations) do
+			local canInflict
+			if debuff == "Daze" or debuff == "Hinder" then
+				canInflict = skillFlags.hit and skillModList:Sum("BASE", cfg, debuff.."Chance") > 0
+			else
+				canInflict = globalOutput[debuff.."BuildupAvg"] > 0
+			end
+			if canInflict then
+				local isAilment = debuff == "Electrocute"
+				local inc = skillModList:Sum("INC", cfg, "Enemy"..debuff.."Duration", isAilment and "EnemyAilmentDuration", isAilment and "EnemyElementalAilmentDuration") + enemyDB:Sum("INC", nil, isAilment and "SelfAilmentDuration", isAilment and "SelfElementalAilmentDuration")
+				local more = skillModList:More(cfg, "Enemy"..debuff.."Duration", isAilment and "EnemyAilmentDuration", isAilment and "EnemyElementalAilmentDuration") * enemyDB:More(nil, isAilment and "SelfAilmentDuration", isAilment and "SelfElementalAilmentDuration")
+				globalOutput[debuff.."Duration"] = durationBase * (1 + inc / 100) * more * debuffDurationMult
+				if globalBreakdown and globalOutput[debuff.."Duration"] ~= durationBase then
+					globalBreakdown[debuff.."Duration"] = { s_format("%.2fs ^8(base duration)", durationBase) }
+					if inc ~= 0 then
+						t_insert(globalBreakdown[debuff.."Duration"], s_format("x %.2f ^8(increased/reduced duration)", 1 + inc / 100))
+					end
+					if more ~= 1 then
+						t_insert(globalBreakdown[debuff.."Duration"], s_format("x %.2f ^8(more/less duration)", more))
+					end
+					if debuffDurationMult ~= 1 then
+						t_insert(globalBreakdown[debuff.."Duration"], s_format("/ %.2f ^8(debuff expires slower/faster)", 1 / debuffDurationMult))
+					end
+					t_insert(globalBreakdown[debuff.."Duration"], s_format("= %.2fs", globalOutput[debuff.."Duration"]))
+				end
+			end
+		end
+
 		-- Calculate scaling threshold ailment chance
 		for _, ailment in ipairs({"Ignite", "Shock"}) do
 			-- Flammability uses damage before mitigation, but shock chance uses damage after it

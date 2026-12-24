@@ -255,6 +255,7 @@ data.misc = { -- magic numbers
 	LowPoolThreshold = 0.35,
 	TemporalChainsEffectCap = 75,
 	BuffExpirationSlowCap = 0.25,
+	DazeStunBuildup = 50, -- "50% more Stun Buildup", see the Daze keyword popup
 	DamageReductionCap = data.characterConstants["maximum_physical_damage_reduction_%"],
 	EnemyPhysicalDamageReductionCap = data.monsterConstants["maximum_physical_damage_reduction_%"],
 	ResistFloor = -200,
@@ -435,6 +436,14 @@ data.nonDamagingAilment = {
 	["Chill"] = { associatedType = "Cold", alt = false, default = 30, min = 30, max = data.gameConstants["ChillMaxEffect"], precision = 0, duration = data.gameConstants["BaseChillDuration"] },
 	["Freeze"] = { associatedType = "Cold", alt = false, default = nil, min = 0.3, max = 3, precision = 2, duration = data.gameConstants["FreezeDuration"] },
 	["Shock"] = { associatedType = "Lightning", alt = false, default = data.gameConstants["BaseShockMagnitude"], min = data.gameConstants["BaseShockMagnitude"], max = 100, precision = 0, duration = data.gameConstants["BaseShockDuration"] },
+}
+
+-- Base durations in seconds of debuffs inflicted on enemies
+data.debuffBaseDurations = {
+	["Daze"] = 8, -- see the Daze keyword popup
+	["Electrocute"] = data.gameConstants["ElectrocuteDuration"] / 1000,
+	["Hinder"] = 4, -- see the Hinder keyword popup
+	["Pin"] = data.gameConstants["PinDuration"],
 }
 
 data.buildupTypes = {

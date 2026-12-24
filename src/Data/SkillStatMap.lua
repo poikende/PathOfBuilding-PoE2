@@ -721,6 +721,12 @@ return function(mod, flag, skill)
 ["global_chance_to_daze_on_hit_%"] = {
 	mod("DazeChance", "BASE", nil),
 },
+["base_chance_to_daze_%"] = {
+	mod("DazeChance", "BASE", nil),
+},
+["spells_chance_to_hinder_on_hit_%"] = {
+	mod("HinderChance", "BASE", nil, ModFlag.Spell),
+},
 ["cannot_be_stunned_while_leeching"] = {
 	mod("AvoidStun", "BASE", 100, { type = "Condition", var = "Leeching"}),
 },
@@ -1648,6 +1654,15 @@ return function(mod, flag, skill)
 },
 ["active_skill_electrocutes_as_though_dealt_damage_+%_final"] = {
 	mod("EnemyElectrocuteBuildup", "MORE", nil),
+},
+["active_skill_electrocute_duration_+%_final"] = {
+	mod("EnemyElectrocuteDuration", "MORE", nil),
+},
+["support_pin_pin_duration_+%_final"] = {
+	mod("EnemyPinDuration", "MORE", nil),
+},
+["support_pinned_pin_duration_+%_final"] = {
+	mod("EnemyPinDuration", "MORE", nil),
 },
 ["non_damaging_ailment_effect_+%"] = {
 	mod("EnemyChillMagnitude", "INC", nil),
