@@ -109,7 +109,7 @@ c["+1 Prefix Modifier allowed"]={{},nil}
 c["+1 Ring Slot"]={{[1]={flags=0,keywordFlags=0,name="AdditionalRingSlot",type="FLAG",value=true}},nil}
 c["+1 Suffix Modifier allowed"]={{},nil}
 c["+1 Weapon Range per 10% Quality"]={{[1]={flags=0,keywordFlags=0,name="AlternateQualityLocalWeaponRangePer10Quality",type="BASE",value=1}},nil}
-c["+1 maximum stacks of Puppet Master"]={{}," maximum stacks of Puppet Master "}
+c["+1 maximum stacks of Puppet Master"]={{[1]={flags=0,keywordFlags=0,name="PuppetMasterStacksMax",type="BASE",value=1}},nil}
 c["+1 metre to Dodge Roll distance"]={{[1]={flags=0,keywordFlags=0,name="DodgeRollDistance",type="BASE",value=1}},nil}
 c["+1 metre to Dodge Roll distance if you haven't Dodge Rolled Recently"]={{[1]={[1]={neg=true,type="Condition",var="DodgeRolledRecently"},flags=0,keywordFlags=0,name="DodgeRollDistance",type="BASE",value=1}},nil}
 c["+1 second to Summon Skeleton Cooldown"]={{}," second to Summon  Cooldown "}
@@ -1135,8 +1135,7 @@ c["+38% to Fire Resistance"]={{[1]={flags=0,keywordFlags=0,name="FireResist",typ
 c["+39% to Block chance"]={{[1]={flags=0,keywordFlags=0,name="BlockChance",type="BASE",value=39}},nil}
 c["+39% to Chaos Resistance"]={{[1]={flags=0,keywordFlags=0,name="ChaosResist",type="BASE",value=39}},nil}
 c["+4 Accuracy Rating per 2 Intelligence"]={{[1]={[1]={div=2,stat="Int",type="PerStat"},flags=0,keywordFlags=0,name="Accuracy",type="BASE",value=4}},nil}
-c["+4 maximum stacks of Puppet Master"]={{}," maximum stacks of Puppet Master "}
-c["+4 maximum stacks of Puppet Master +2 to maximum number of Elemental Infusions"]={{}," maximum stacks of Puppet Master +2 to maximum number of Elemental Infusions "}
+c["+4 maximum stacks of Puppet Master"]={{[1]={flags=0,keywordFlags=0,name="PuppetMasterStacksMax",type="BASE",value=4}},nil}
 c["+4 to Dexterity"]={{[1]={flags=0,keywordFlags=0,name="Dex",type="BASE",value=4}},nil}
 c["+4 to Level of Despair Skills"]={{[1]={[1]={skillName="Despair",type="SkillName"},flags=0,keywordFlags=0,name="SupportedGemProperty",type="LIST",value={key="level",keyword="grants_active_skill",value=4}}},nil}
 c["+4 to Level of Elemental Weakness Skills"]={{[1]={[1]={skillName="Elemental weakness",type="SkillName"},flags=0,keywordFlags=0,name="SupportedGemProperty",type="LIST",value={key="level",keyword="grants_active_skill",value=4}}},nil}
@@ -2520,7 +2519,7 @@ c["15 Life Regeneration per second"]={{[1]={flags=0,keywordFlags=0,name="LifeReg
 c["15 to 25 Physical Thorns damage"]={{[1]={flags=32,keywordFlags=0,name="PhysicalMin",type="BASE",value=15},[2]={flags=32,keywordFlags=0,name="PhysicalMax",type="BASE",value=25}},nil}
 c["15% Surpassing Chance to create an additional Fissure"]={{},"% Surpassing Chance to create an additional Fissure "}
 c["15% Surpassing Chance to create an additional Fissure 10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"]={{},"% Surpassing Chance to create an additional Fissure 10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock "}
-c["15% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"]={{},"% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill "}
+c["15% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanHavePuppetMaster",type="FLAG",value=true}},nil}
 c["15% Surpassing chance for Shapeshift Slam Skills you use yourself to cause an Aftershock"]={{[1]={[1]={skillType=93,type="SkillType"},[2]={skillType=157,type="SkillType"},flags=0,keywordFlags=0,name="AftershockChance",type="BASE",value=15}},nil}
 c["15% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"]={{[1]={[1]={skillType=93,type="SkillType"},flags=0,keywordFlags=0,name="AftershockChance",type="BASE",value=15}},nil}
 c["15% Surpassing chance to extract an additional Impale"]={{},"% Surpassing chance to extract an additional Impale "}
@@ -2656,7 +2655,7 @@ c["15% increased Duration"]={{[1]={flags=0,keywordFlags=0,name="Duration",type="
 c["15% increased Duration of Damaging Ailments on Enemies"]={{[1]={flags=0,keywordFlags=0,name="EnemyIgniteDuration",type="INC",value=15},[2]={flags=0,keywordFlags=0,name="EnemyBleedDuration",type="INC",value=15},[3]={flags=0,keywordFlags=0,name="EnemyPoisonDuration",type="INC",value=15}},nil}
 c["15% increased Duration of Elemental Ailments on Enemies"]={{[1]={flags=0,keywordFlags=0,name="EnemyElementalAilmentDuration",type="INC",value=15}},nil}
 c["15% increased Duration of Ignite, Shock and Chill on Enemies"]={{[1]={flags=0,keywordFlags=0,name="EnemyShockDuration",type="INC",value=15},[2]={flags=0,keywordFlags=0,name="EnemyChillDuration",type="INC",value=15},[3]={flags=0,keywordFlags=0,name="EnemyIgniteDuration",type="INC",value=15}},nil}
-c["15% increased Effect of Puppet Master"]={{[1]={flags=0,keywordFlags=0,name="LocalEffect",type="INC",value=15}},"  of Puppet Master "}
+c["15% increased Effect of Puppet Master"]={{[1]={flags=0,keywordFlags=0,name="PuppetMasterEffect",type="INC",value=15}},nil}
 c["15% increased Effect of your Mark Skills"]={{[1]={[1]={skillType=99,type="SkillType"},flags=0,keywordFlags=0,name="LocalEffect",type="INC",value=15}},nil}
 c["15% increased Electrocute Buildup"]={{[1]={flags=0,keywordFlags=0,name="EnemyElectrocuteBuildup",type="INC",value=15}},nil}
 c["15% increased Elemental Ailment Threshold"]={{[1]={flags=0,keywordFlags=0,name="AilmentThreshold",type="INC",value=15}},nil}
@@ -3308,10 +3307,10 @@ c["20% increased Deflection Rating while moving"]={{[1]={[1]={type="Condition",v
 c["20% increased Duration"]={{[1]={flags=0,keywordFlags=0,name="Duration",type="INC",value=20}},nil}
 c["20% increased Duration of Damaging Ailments on Enemies"]={{[1]={flags=0,keywordFlags=0,name="EnemyIgniteDuration",type="INC",value=20},[2]={flags=0,keywordFlags=0,name="EnemyBleedDuration",type="INC",value=20},[3]={flags=0,keywordFlags=0,name="EnemyPoisonDuration",type="INC",value=20}},nil}
 c["20% increased Duration of Elemental Ailments on Enemies"]={{[1]={flags=0,keywordFlags=0,name="EnemyElementalAilmentDuration",type="INC",value=20}},nil}
-c["20% increased Duration of each Puppet Master stack"]={{[1]={flags=0,keywordFlags=0,name="Duration",type="INC",value=20}},"  of each Puppet Master stack "}
+c["20% increased Duration of each Puppet Master stack"]={{[1]={flags=0,keywordFlags=0,name="PuppetMasterDuration",type="INC",value=20}},nil}
 c["20% increased Effect of Arcane Surge on you per ten percent missing Mana"]={{[1]={flags=0,keywordFlags=0,name="ArcaneSurgeEffect",type="INC",value=20}},"  per ten percent missing Mana "}
 c["20% increased Effect of Chill on you"]={{[1]={flags=0,keywordFlags=0,name="SelfChillEffect",type="INC",value=20}},nil}
-c["20% increased Effect of Puppet Master"]={{[1]={flags=0,keywordFlags=0,name="LocalEffect",type="INC",value=20}},"  of Puppet Master "}
+c["20% increased Effect of Puppet Master"]={{[1]={flags=0,keywordFlags=0,name="PuppetMasterEffect",type="INC",value=20}},nil}
 c["20% increased Effect of your Mark Skills"]={{[1]={[1]={skillType=99,type="SkillType"},flags=0,keywordFlags=0,name="LocalEffect",type="INC",value=20}},nil}
 c["20% increased Electrocute Buildup"]={{[1]={flags=0,keywordFlags=0,name="EnemyElectrocuteBuildup",type="INC",value=20}},nil}
 c["20% increased Electrocution Duration"]={{[1]={flags=0,keywordFlags=0,name="Duration",type="INC",value=20}}," Electrocution  "}
@@ -3696,7 +3695,7 @@ c["25% Chance to gain a charge when you kill an enemy Energy Shield Recharge sta
 c["25% Chance to revive a random Permanent Minion whenever you use a Command Skill"]={{}," to revive a random Permanent  whenever you use a Command Skill "}
 c["25% Chance to revive a random Permanent Minion whenever you use a Command Skill 25% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"]={{}," to revive a random Permanent  whenever you use a Command Skill 25% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill "}
 c["25% Life Recovery from Flasks also applies to Runic Ward"]={{[1]={flags=0,keywordFlags=0,name="LifeFlaskRecoveryAppliesToWard",type="BASE",value=25}},nil}
-c["25% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"]={{},"% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill "}
+c["25% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanHavePuppetMaster",type="FLAG",value=true}},nil}
 c["25% Surpassing chance for Empowered Slams to cause an Aftershock"]={{[1]={[1]={skillType=93,type="SkillType"},[2]={type="Condition",var="Empowered"},flags=0,keywordFlags=0,name="AftershockChance",type="BASE",value=25}},nil}
 c["25% Surpassing chance to extract an additional Impale"]={{},"% Surpassing chance to extract an additional Impale "}
 c["25% chance for Attacks to Maim on Hit against Bleeding Enemies"]={{},"  to Maim on Hit  "}
@@ -3826,8 +3825,8 @@ c["25% increased Damage with Two Handed Weapons"]={{[1]={flags=34359738372,keywo
 c["25% increased Deflection Rating"]={{[1]={flags=0,keywordFlags=0,name="DeflectionRating",type="INC",value=25}},nil}
 c["25% increased Duration"]={{[1]={flags=0,keywordFlags=0,name="Duration",type="INC",value=25}},nil}
 c["25% increased Duration of Damaging Ailments on Enemies"]={{[1]={flags=0,keywordFlags=0,name="EnemyIgniteDuration",type="INC",value=25},[2]={flags=0,keywordFlags=0,name="EnemyBleedDuration",type="INC",value=25},[3]={flags=0,keywordFlags=0,name="EnemyPoisonDuration",type="INC",value=25}},nil}
-c["25% increased Duration of each Puppet Master stack"]={{[1]={flags=0,keywordFlags=0,name="Duration",type="INC",value=25}},"  of each Puppet Master stack "}
-c["25% increased Effect of Puppet Master"]={{[1]={flags=0,keywordFlags=0,name="LocalEffect",type="INC",value=25}},"  of Puppet Master "}
+c["25% increased Duration of each Puppet Master stack"]={{[1]={flags=0,keywordFlags=0,name="PuppetMasterDuration",type="INC",value=25}},nil}
+c["25% increased Effect of Puppet Master"]={{[1]={flags=0,keywordFlags=0,name="PuppetMasterEffect",type="INC",value=25}},nil}
 c["25% increased Electrocute Buildup"]={{[1]={flags=0,keywordFlags=0,name="EnemyElectrocuteBuildup",type="INC",value=25}},nil}
 c["25% increased Elemental Ailment Threshold"]={{[1]={flags=0,keywordFlags=0,name="AilmentThreshold",type="INC",value=25}},nil}
 c["25% increased Elemental Damage"]={{[1]={flags=0,keywordFlags=0,name="ElementalDamage",type="INC",value=25}},nil}
@@ -4548,7 +4547,7 @@ c["333% increased effect of Socketed Soul Cores"]={{[1]={flags=0,keywordFlags=0,
 c["340% increased Armour and Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="ArmourAndEnergyShield",type="INC",value=340}},nil}
 c["35 Life Regeneration per second"]={{[1]={flags=0,keywordFlags=0,name="LifeRegen",type="BASE",value=35}},nil}
 c["35 to 53 Physical Thorns damage"]={{[1]={flags=32,keywordFlags=0,name="PhysicalMin",type="BASE",value=35},[2]={flags=32,keywordFlags=0,name="PhysicalMax",type="BASE",value=53}},nil}
-c["35% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"]={{},"% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill "}
+c["35% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanHavePuppetMaster",type="FLAG",value=true}},nil}
 c["35% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"]={{[1]={[1]={skillType=93,type="SkillType"},flags=0,keywordFlags=0,name="AftershockChance",type="BASE",value=35}},nil}
 c["35% chance for Spell Skills to fire 2 additional Projectiles"]={{[1]={flags=2,keywordFlags=0,name="TwoAdditionalProjectilesChance",type="BASE",value=35}},nil}
 c["35% chance to Chill Attackers for 4 seconds on Block"]={{}," to Chill Attackers  on Block "}
@@ -4990,7 +4989,7 @@ c["43% reduced effect of Shock on you"]={{[1]={flags=0,keywordFlags=0,name="Self
 c["44% more Spell Damage"]={{[1]={flags=2,keywordFlags=0,name="Damage",type="MORE",value=44}},nil}
 c["45 Life Regeneration per second"]={{[1]={flags=0,keywordFlags=0,name="LifeRegen",type="BASE",value=45}},nil}
 c["45 to 90 added Physical Thorns damage per Runic Plate"]={{[1]={flags=32,keywordFlags=0,name="Damage",type="BASE",value=45}}," to 90 added Physical  per Runic Plate "}
-c["45% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"]={{},"% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill "}
+c["45% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanHavePuppetMaster",type="FLAG",value=true}},nil}
 c["45% Surpassing chance to extract an additional Impale"]={{},"% Surpassing chance to extract an additional Impale "}
 c["45% additional Physical Damage Reduction during Effect"]={{[1]={[1]={type="Condition",var="UsingFlask"},flags=0,keywordFlags=0,name="PhysicalDamageReduction",type="BASE",value=45}},nil}
 c["45% chance to Blind Enemies on Critical Hit"]={{}," to Blind Enemies "}
@@ -5001,8 +5000,8 @@ c["45% increased Area Damage"]={{[1]={flags=512,keywordFlags=0,name="Damage",typ
 c["45% increased Armour"]={{[1]={flags=0,keywordFlags=0,name="Armour",type="INC",value=45}},nil}
 c["45% increased Armour and Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="ArmourAndEnergyShield",type="INC",value=45}},nil}
 c["45% increased Blind Effect"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="BlindEffect",type="INC",value=45}}}},nil}
-end)();(function()
 c["45% increased Critical Hit Chance against Marked Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Marked"},flags=0,keywordFlags=0,name="CritChance",type="INC",value=45}},nil}
+end)();(function()
 c["45% increased Critical Hit chance with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="CritChance",type="INC",value=45}},"  with Ambushing Skills "}
 c["45% increased Damage against Enemies with Fully Broken Armour"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="ArmourFullyBroken"},flags=0,keywordFlags=0,name="Damage",type="INC",value=45}},nil}
 c["45% increased Damage while Channelling"]={{[1]={[1]={type="Condition",var="Channelling"},flags=0,keywordFlags=0,name="Damage",type="INC",value=45}},nil}
@@ -9506,7 +9505,7 @@ c["Grants Level 25 Vaal Impurity of Lightning Skill"]={nil,"Grants Level 25 Vaal
 c["Grants Level 30 Precision Skill"]={nil,"Grants Level 30 Precision Skill "}
 c["Grants Level 30 Reckoning Skill"]={nil,"Grants Level 30 Reckoning Skill "}
 c["Grants Malachai's Endurance, Frenzy and Power for 6 seconds each, in sequence"]={nil,"Grants Malachai's Endurance, Frenzy and Power for 6 seconds each, in sequence "}
-c["Grants Moderate Adjuration Affinity"]={{[1]={[1]={threshold=1,type="MultiplierThreshold",var="AffinityItemminion"},flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={[1]={type="Condition",var="CommandableSkill"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20}}},[2]={[1]={threshold=4,type="MultiplierThreshold",var="AffinityItemminion"},flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={[1]={type="Condition",var="CommandableSkill"},flags=0,keywordFlags=0,name="Damage",type="INC",value=12}}}},nil}
+c["Grants Moderate Adjuration Affinity"]={{[1]={[1]={threshold=1,type="MultiplierThreshold",var="AffinityItemminion"},flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={[1]={type="Condition",var="CommandableSkill"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20}}},[2]={[1]={threshold=2,type="MultiplierThreshold",var="AffinityItemminion"},flags=0,keywordFlags=0,name="PuppetMasterDuration",type="INC",value=20},[3]={[1]={threshold=3,type="MultiplierThreshold",var="AffinityItemminion"},flags=0,keywordFlags=0,name="Condition:CanHavePuppetMaster",type="FLAG",value=true},[4]={[1]={threshold=4,type="MultiplierThreshold",var="AffinityItemminion"},flags=0,keywordFlags=0,name="MinionModifier",type="LIST",value={mod={[1]={type="Condition",var="CommandableSkill"},flags=0,keywordFlags=0,name="Damage",type="INC",value=12}}},[5]={[1]={threshold=5,type="MultiplierThreshold",var="AffinityItemminion"},flags=0,keywordFlags=0,name="PuppetMasterStacksMax",type="BASE",value=1}},nil}
 c["Grants Moderate Aegis Affinity"]={{[1]={[1]={threshold=1,type="MultiplierThreshold",var="AffinityItemenergy_shield"},flags=0,keywordFlags=0,name="EnergyShieldRechargeFaster",type="INC",value=12},[2]={[1]={type="Global"},[2]={threshold=2,type="MultiplierThreshold",var="AffinityItemenergy_shield"},flags=0,keywordFlags=0,name="EnergyShield",type="INC",value=16},[3]={[1]={threshold=3,type="MultiplierThreshold",var="AffinityItemenergy_shield"},flags=0,keywordFlags=0,name="AilmentThresholdFromEnergyShield",type="BASE",value=20},[4]={[1]={threshold=4,type="MultiplierThreshold",var="AffinityItemenergy_shield"},flags=0,keywordFlags=0,name="StunThresholdFromEnergyShield",type="BASE",value=20}},nil}
 c["Grants Moderate Agility Affinity"]={{[1]={[1]={threshold=1,type="MultiplierThreshold",var="AffinityItemspeed"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=3},[2]={[1]={skillType=5,type="SkillType"},[2]={threshold=2,type="MultiplierThreshold",var="AffinityItemspeed"},flags=0,keywordFlags=0,name="Duration",type="INC",value=5},[3]={[1]={type="Condition",var="Sprinting"},[2]={threshold=4,type="MultiplierThreshold",var="AffinityItemspeed"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=8},[4]={[1]={type="Condition",var="Sprinting"},[2]={type="Condition",var="BeenHitRecently"},[3]={threshold=5,type="MultiplierThreshold",var="AffinityItemspeed"},flags=0,keywordFlags=0,name="HeavyStunnedImmune",type="FLAG",value=true}},nil}
 c["Grants Moderate Alacrity Affinity"]={{[1]={[1]={threshold=1,type="MultiplierThreshold",var="AffinityItemspeed"},flags=0,keywordFlags=0,name="MovementSpeed",type="INC",value=3},[2]={[1]={threshold=2,type="MultiplierThreshold",var="AffinityItemspeed"},flags=0,keywordFlags=0,name="SlowEffectOnSelf",type="INC",value=-10},[3]={[1]={threshold=3,type="MultiplierThreshold",var="AffinityItemspeed"},flags=0,keywordFlags=0,name="CooldownRecovery",type="INC",value=10}},nil}
@@ -10003,8 +10002,8 @@ c["Heist Chests have 25% chance to contain nothing"]={nil,"Heist Chests have 25%
 c["Heist Chests have a 100% chance to Duplicate their contents"]={nil,"Heist Chests have a 100% chance to Duplicate their contents "}
 c["Herald Skills deal 100% increased Damage"]={{[1]={[1]={skillType=52,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=100}},nil}
 c["Herald Skills deal 20% increased Damage"]={{[1]={[1]={skillType=52,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20}},nil}
-end)();(function()
 c["Herald Skills deal 30% increased Damage"]={{[1]={[1]={skillType=52,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=30}},nil}
+end)();(function()
 c["Herald Skills deal 65% increased Damage"]={{[1]={[1]={skillType=52,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=65}},nil}
 c["Herald Skills deal 75% increased Damage"]={{[1]={[1]={skillType=52,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=75}},nil}
 c["Herald Skills have 25% increased Area of Effect"]={{[1]={[1]={skillType=52,type="SkillType"},flags=0,keywordFlags=0,name="AreaOfEffect",type="INC",value=25}},nil}

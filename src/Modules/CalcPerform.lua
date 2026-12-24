@@ -1068,6 +1068,21 @@ local function doActorMisc(env, actor)
 			local max = modDB:Override(nil, "SoulEaterMax") or modDB:Sum("BASE", nil, "SoulEaterMax")
 			modDB:NewMod("Multiplier:SoulEater", "BASE", 1, "Base", { type = "Multiplier", var = "SoulEaterStack", limit = max })
 		end
+		if modDB:Flag(nil, "Condition:CanHavePuppetMaster") then
+			local stacks = m_min(modDB:Sum("BASE", nil, "Multiplier:PuppetMasterStack"), modDB:Sum("BASE", nil, "PuppetMasterStacksMax"))
+			local effect = stacks * (1 + modDB:Sum("INC", nil, "PuppetMasterEffect", "BuffEffectOnSelf") / 100)
+			if effect > 0 then
+				modDB:NewMod("Speed", "INC", m_floor(10 * effect), "Puppet Master", { type = "SkillType", skillType = SkillType.CommandsMinions })
+				modDB:NewMod("MovementSpeedPenalty", "INC", -m_floor(10 * effect), "Puppet Master", { type = "SkillType", skillType = SkillType.CommandsMinions })
+				if env.minion then
+					local minionDB = env.minion.modDB
+					minionDB:NewMod("Damage", "INC", m_floor(10 * effect), "Puppet Master", { type = "Condition", var = "CommandableSkill" })
+					minionDB:NewMod("MovementSpeed", "INC", m_floor(2 * effect), "Puppet Master")
+					minionDB:NewMod("Speed", "INC", m_floor(3 * effect), "Puppet Master")
+					minionDB:NewMod("WarcrySpeed", "INC", m_floor(3 * effect), "Puppet Master")
+				end
+			end
+		end
 	end
 
 	-- Process enemy modifiers

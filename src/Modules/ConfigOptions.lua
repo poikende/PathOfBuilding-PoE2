@@ -866,6 +866,9 @@ Huge sets the radius to 11.
 	{ var = "multiplierSoulEater", type = "count", label = "# of Soul Eater Stacks:", ifFlag = "Condition:CanHaveSoulEater", tooltip = "Soul Eater grants the following, up to a base of 45 stacks:\n\t5% increased Attack Speed\n\t5% increased Cast Speed\n\t1% increased character size per stack.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:SoulEaterStack", "BASE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "multiplierPuppetMaster", type = "count", label = "# of Puppet Master Stacks:", ifFlag = "Condition:CanHavePuppetMaster", tooltip = "Puppet Master grants the following per stack, up to a base of 5 stacks:\n\t10% increased Skill Speed with Command Skills\n\t10% reduced Movement Speed Penalty with Command Skills\n\tMinions deal 10% increased Damage with Command Skills\n\tMinions have 2% increased Movement Speed\n\tMinions have 3% increased Skill Speed", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:PuppetMasterStack", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionFocused", type = "check", label = "Are you Focused?", ifCond = "Focused", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Focused", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },

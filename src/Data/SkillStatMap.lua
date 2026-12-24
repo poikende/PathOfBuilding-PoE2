@@ -2955,6 +2955,9 @@ return function(mod, flag, skill)
 ["minion_command_skill_cooldown_speed_+%"] = {
 	mod("MinionModifier", "LIST", { mod = mod("CooldownRecovery", "INC", nil, 0, 0, {type = "Condition", var = "CommandableSkill"}) }),
 },
+["support_puppet_master_surpassing_chance_%_to_gain_1_puppeteer_stack_when_one_of_your_minions_is_revived"] = {
+	flag("Condition:CanHavePuppetMaster", { type = "GlobalEffect", effectType = "Buff", effectName = "Puppet Master" }),
+},
 ["gain_unholy_might_for_X_ms_on_command"] = {
 	flag("Condition:UnholyMight", { type = "GlobalEffect", effectType = "Buff", effectName = "Kurgal's Leash" }),
 },
