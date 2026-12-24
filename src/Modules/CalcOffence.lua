@@ -1770,6 +1770,16 @@ function calcs.offence(env, actor, activeSkill)
 			breakdown.MarkEffectMod = breakdown.mod(skillModList, skillCfg, "MarkEffect")
 		end
 	end
+	if activeSkill.skillTypes[SkillType.CreatesFissure] then
+		-- Average number per use. Not part of DPS, as it is not known how many Fissures can Hit the same enemy
+		output.AdditionalFissures = skillModList:Sum("BASE", skillCfg, "AdditionalFissureCount")
+			+ m_min(skillModList:Sum("BASE", skillCfg, "AdditionalFissureChance"), 100) / 100
+			+ skillModList:Sum("BASE", skillCfg, "SurpassingFissureChance") / 100
+		output.FissureBranches = skillModList:Sum("BASE", skillCfg, "FissureBranchCount") + skillModList:Sum("BASE", skillCfg, "SurpassingFissureBranchChance") / 100
+	end
+	if skillModList:Flag(skillCfg, "Condition:SandDisk") and not skillModList:Flag(skillCfg, "SandDisksDoNotMove") then
+		output.SandDiskTravelDistanceMod = calcLib.mod(skillModList, skillCfg, "SandDiskTravelDistance")
+	end
 	if activeSkill.skillTypes[SkillType.PerfectTiming] then
 		local perfectTimingMod = calcLib.mod(skillModList, skillCfg, "PerfectTiming")
 		local baseTiming = skillModList:Sum("BASE", skillCfg, "PerfectTimingBase")

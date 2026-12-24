@@ -632,6 +632,7 @@ local modNameList = {
 	["projectile speed"] = "ProjectileSpeed",
 	["arrow speed"] = { "ProjectileSpeed", keywordFlags = KeywordFlag.Arrow },
 	["bolt speed"] = { "ProjectileSpeed", flags = ModFlag.Crossbow },
+	["sand disk travel distance"] = "SandDiskTravelDistance",
 	-- Totem/trap/mine/brand modifiers
 	["totem placement speed"] = "TotemPlacementSpeed",
 	["totem life"] = "TotemLife",
@@ -1376,6 +1377,9 @@ local preFlagList = {
 	["^invocated skills [hd][ae][va][el] "] = { tag = { type = "Condition", var = "InvocationSkill" } },
 	["^invocated spells [hd][ae][va][el] "] = { keywordFlags = KeywordFlag.Spell, tag = { type = "Condition", var = "InvocationSkill" } },
 	["^slam skills [hd][ae][va][el] "] = { tag = { type = "SkillType", skillType = SkillType.Slam } },
+	["^skills which create fissures [hd][ae][va][el] "] = { tag = { type = "SkillType", skillType = SkillType.CreatesFissure } },
+	["^sand disks [hd][ae][va][el] "] = { tag = { type = "Condition", var = "SandDisk" } },
+	["^your sand disks [hd][ae][va][el] "] = { tag = { type = "Condition", var = "SandDisk" } },
 	["^warcry skills have "] = { tag = { type = "SkillType", skillType = SkillType.Warcry } },
 	["^non%-curse aura skills have "] = { tagList = { { type = "SkillType", skillType = SkillType.Aura }, { type = "SkillType", skillType = SkillType.AppliesCurse, neg = true } } },
 	["^non%-channelling skills [hd][ae][va][el] "] = { tag = { type = "SkillType", skillType = SkillType.Channel, neg = true } },
@@ -2853,6 +2857,12 @@ local specialModList = {
 	["(%d+)%% surpassing chance for shapeshift slam skills you use yourself to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, { type = "SkillType", skillType = SkillType.Slam }, { type = "SkillType", skillType = SkillType.Shapeshift }) } end,
 	["(%d+)%% surpassing chance for empowered slams to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "Empowered" }) } end,
 	["slam skills you use yourself cause an additional aftershock"] = { mod("AftershockChance", "BASE", 100, { type = "SkillType", skillType = SkillType.Slam }) }, -- Hrimnor's Hymn
+	-- Fissures
+	["(%d+)%% surpassing chance to create an additional fissure"] = function(num) return { mod("SurpassingFissureChance", "BASE", num, { type = "SkillType", skillType = SkillType.CreatesFissure }) } end,
+	["skills which create fissures have a (%d+)%% chance to create an additional fissure"] = function(num) return { mod("AdditionalFissureChance", "BASE", num, { type = "SkillType", skillType = SkillType.CreatesFissure }) } end,
+	["(%d+)%% surpassing chance for fissures to branch an additional time"] = function(num) return { mod("SurpassingFissureBranchChance", "BASE", num, { type = "SkillType", skillType = SkillType.CreatesFissure }) } end,
+	["fissures branch an additional time"] = { mod("FissureBranchCount", "BASE", 1, { type = "SkillType", skillType = SkillType.CreatesFissure }) },
+	["n?skills used by overgrown totems have: fissures branch an additional time"] = { mod("FissureBranchCount", "BASE", 1, nil, 0, KeywordFlag.Totem, { type = "SkillType", skillType = SkillType.CreatesFissure }, { type = "Condition", var = "TotemsOvergrown" }) }, -- Tawhoa's Overgrowth
 	-- Leech Related
 	["life leech is instant"] = { mod("InstantLifeLeech", "BASE", 100), },
 	["mana leech is instant"] = { mod("InstantManaLeech", "BASE", 100), },

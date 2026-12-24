@@ -2985,6 +2985,26 @@ return function(mod, flag, skill)
 ["base_number_of_earthquakes_allowed"] = {
 	mod("ActiveEarthquakeLimit", "BASE", nil),
 },
+-- Fissure
+["base_number_of_additional_fissures"] = {
+	mod("AdditionalFissureCount", "BASE", nil),
+},
+["skill_additional_fissure_chance_%"] = {
+	mod("AdditionalFissureChance", "BASE", nil),
+},
+["number_of_branching_fissures"] = {
+	mod("FissureBranchCount", "BASE", nil),
+},
+-- Sand Disk
+["is_sand_disk_stat_set"] = {
+	flag("Condition:SandDisk"),
+},
+["sand_disks_do_not_move"] = {
+	flag("SandDisksDoNotMove"),
+},
+["sand_disks_attach_to_source_object_instead"] = {
+	flag("SandDisksDoNotMove"),
+},
 -- Final Strike
 ["final_strike_is_ancestrally_boosted"] = {
 	flag("Condition:AncestrallyBoosted", { type = "Condition", var = "FinalStrike" }),
