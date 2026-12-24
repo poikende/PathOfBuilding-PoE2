@@ -461,6 +461,9 @@ function calcs.buildModListForNodeList(env, nodeList, finishJewels, includeKeyst
 end
 
 function wipeEnv(env, accelerate)
+	-- Reused skills skip the weapon setup that enables Hollow Palm Technique.
+	local hollowPalm = accelerate.skills and env.modDB.conditions.HollowPalm
+
 	-- Always wipe the below as we will be pushing in the modifiers,
 	-- multipliers and conditions for player and enemy DBs via `parent`
 	-- extensions of those DBs later which allow us to do a table-pointer
@@ -475,6 +478,10 @@ function wipeEnv(env, accelerate)
 		wipeTable(env.minion.modDB.mods)
 		wipeTable(env.minion.modDB.conditions)
 		wipeTable(env.minion.modDB.multipliers)
+	end
+
+	if hollowPalm then
+		env.modDB.conditions.HollowPalm = true
 	end
 
 	if accelerate.everything then
@@ -1756,10 +1763,10 @@ function calcs.initEnv(build, mode, override, specEnv)
 					env.itemModDB.conditions[item.title:gsub(" ", "")] = item.classRestriction
 				end
 				if item.charmLimit then
-					env.modDB:NewMod("CharmLimit", "BASE", item.charmLimit, item.modSource)
+					env.itemModDB:NewMod("CharmLimit", "BASE", item.charmLimit, item.modSource)
 				end
 				if item.spiritValue and not nodesModsList:Flag(nil, "CannotGainSpiritFromEquipment") then
-					env.modDB:NewMod("Spirit", "BASE", item.spiritValue, item.modSource)
+					env.itemModDB:NewMod("Spirit", "BASE", item.spiritValue, item.modSource)
 				end
 				if item.type ~= "Jewel" and item.type ~= "Flask" and item.type ~= "Charm" then
 					-- Update item counts

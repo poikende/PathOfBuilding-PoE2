@@ -26377,6 +26377,11 @@ skills["EnduringLegacyReservationPlayer"] = {
 			label = "Buff",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
+			statMap = {
+				["enduring_legacy_base_spirit_reservation_per_socketed_banner"] = {
+					mod("SkillData", "LIST", { key = "enduringLegacyReservationFlatSpirit", value = nil })
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -26490,6 +26495,14 @@ skills["SupportEnduringLegacyReservationPlayer"] = {
 			label = "Banners",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "meta_gem_stat_descriptions",
+			statMap =  {
+				["enduring_legacy_banner_area_of_effect_+%_final"] = {
+					mod("AreaOfEffect", "MORE", nil),
+				},
+				["enduring_legacy_aura_effect_+%_final"] = {
+					mod("AuraEffect", "MORE", nil),
+				},
+			},
 			baseFlags = {
 			},
 			stats = {
@@ -28700,6 +28713,9 @@ skills["InfernalStepPlayer"] = {
 				},
 				["passions_rebuke_base_flicker_count"] = {
 					skill("baseFlickers", nil)
+				},
+				["base_skill_show_average_damage_instead_of_dps"] = {
+					-- Override
 				},
 			},
 			baseFlags = {

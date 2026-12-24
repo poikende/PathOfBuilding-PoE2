@@ -3022,6 +3022,9 @@ return function(mod, flag, skill)
 ["base_curse_delay_+%"] = {
 	mod("CurseDelay", "INC", nil),
 },
+["support_blasphemy_curse_effect_+%_final"] = {
+	mod("CurseEffect", "MORE", nil),
+},
 -- Hex
 ["curse_maximum_doom"] = {
 	mod("MaxDoom", "BASE", nil),
@@ -3136,25 +3139,30 @@ return function(mod, flag, skill)
 		value = 50,
 	},
 	{
+		flag("CannotEvade", { type = "GlobalEffect", effectType = "Debuff", effectName = "Parry Debuff", effectCond = "ParryActive" }, { type = "Condition", var = "Effective" }),
+		value = true,
+	},
+	{
 		skill("parryDebuffBaseMagnitude", 50),
 		value = 50,
 	},
 	{
-		flag("CanParry"),
+		flag("CanParry", { type = "Condition", var = "CannotParry", neg = true }),
 		value = true,
 	},
 },
 ["base_parry_buff_damage_taken_+%_final_to_apply"] = {
 	mod("DamageTaken", "MORE", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Parry Debuff", effectCond = "ParryActive" }, { type = "Condition", var = "Effective" }),
+	flag("CannotEvade", { type = "GlobalEffect", effectType = "Debuff", effectName = "Parry Debuff", effectCond = "ParryActive" }, { type = "Condition", var = "Effective" }),
 	skill("parryDebuffBaseMagnitude", nil),
-	flag("CanParry"),
+	flag("CanParry", { type = "Condition", var = "CannotParry", neg = true }),
 },
 ["base_parry_duration_ms"] = {
 	skill("parryDebuffDuration", nil),
 	div = 1000,
 	},
 ["base_cannot_apply_parried"] = {
-	flag("CannotParry"),
+	flag("Condition:CannotParry"),
 },
 ["base_maximum_active_block_distance_for_non_projectiles"] = {
 	skill("parryRangeNonProj", nil),
@@ -3481,9 +3489,6 @@ return function(mod, flag, skill)
 ["quality_display_lightning_arrow_is_gem"] = {
 	-- Display Only
 },
-["quality_display_active_skill_base_area_of_effect_radius_is_gem"] = {
-	-- Display Only
-},
 ["quality_display_base_skill_effect_duration_is_gem"] = {
 	-- Display Only
 },
@@ -3494,9 +3499,6 @@ return function(mod, flag, skill)
 	-- Display Only
 },
 ["quality_display_active_skill_damage_+%_final_vs_immobilised_enemies_is_gem"] = {
-	-- Display Only
-},
-["quality_display_base_number_of_projectiles_is_gem"] = {
 	-- Display Only
 },
 ["quality_display_sandstorm_swipe_is_gem"] = {
