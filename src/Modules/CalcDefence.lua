@@ -2255,6 +2255,9 @@ function calcs.buildDefenceEstimations(env, actor)
 			enemyCritChance = enemyCritChance / 100 * enemyCritChance
 		end
 		output["EnemyCritChance"] = enemyCritChance
+		-- Defending with more Armour against Critical Hits depends on EnemyCritChance, so update ArmourDefense now that it is known
+		output.ArmourDefense = (modDB:Max(nil, "ArmourDefense") or 0) / 100
+		output.RawArmourDefense = output.ArmourDefense > 0 and ((1 + output.ArmourDefense) * 100) or nil
 		local enemyCritDamage = m_max(((env.configInput["enemyCritDamage"] or env.configPlaceholder["enemyCritDamage"] or 0) + enemyDB:Sum("BASE", nil, "CritMultiplier")) * calcLib.mod(enemyDB, { flags = ModFlag.Hit }, "CritMultiplier"), 0)
 		output["EnemyCritEffect"] = 1 + enemyCritChance / 100 * (enemyCritDamage / 100) * (1 - output.CritExtraDamageReduction / 100)
 		local enemyCfg = {keywordFlags = NOT64(KeywordFlag.MatchAll)} -- Match all keywordFlags parameter for enemy min-max damage mods

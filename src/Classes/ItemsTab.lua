@@ -4530,8 +4530,13 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 				local manaMore = modDB:More(nil, "FlaskManaRecovery")
 				local manaRateInc = modDB:Sum("INC", nil, "FlaskManaRecoveryRate")
 				local instantPerc = flaskData.instantPerc + modDB:Sum("BASE", nil, "FlaskInstantRecovery",  "ManaFlaskInstantRecovery")
-				local inst = flaskData.manaBase * instantPerc / 100 * (1 + manaInc / 100) * manaMore * (1 + effectInc / 100)
-				local base = flaskData.manaBase * (1 - instantPerc / 100) * (1 + manaInc / 100) * manaMore * (1 + effectInc / 100) * (1 + durInc / 100)
+
+				-- More mana recovery while on low mana is assumed to ignore flask effect, the same as more life recovery while on low life.
+				local manaMoreOnLowMana = modDB:More(nil, "FlaskManaRecoveryLowMana")
+				local lowManaMulti = (manaMoreOnLowMana > 1 and ((manaMoreOnLowMana - 1) / (1 + effectInc / 100)) + 1 or 1)
+
+				local inst = flaskData.manaBase * instantPerc / 100 * (1 + manaInc / 100) * manaMore * (1 + effectInc / 100) * lowManaMulti
+				local base = flaskData.manaBase * (1 - instantPerc / 100) * (1 + manaInc / 100) * manaMore * (1 + effectInc / 100) * (1 + durInc / 100) * lowManaMulti
 				local grad = base * output.ManaRecoveryRateMod
 				local lifeGrad = base * output.LifeRecoveryRateMod
 				manaDur = flaskData.duration * (1 + durInc / 100) / (1 + rateInc / 100) / (1 + manaRateInc / 100)

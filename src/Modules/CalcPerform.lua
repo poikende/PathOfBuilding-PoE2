@@ -1578,6 +1578,9 @@ function calcs.perform(env, skipEHP)
 			if not minionCount[activeSkill.minion.minionData.limit] then
 				env.player.modDB:NewMod("Multiplier:SummonedMinion", "BASE", output[activeSkill.minion.minionData.limit], "Config", { type = "Condition", var = "Combat" })
 				env.player.modDB:NewMod("Multiplier:MinionPresenceCount", "BASE", output[activeSkill.minion.minionData.limit], "Config", { type = "Condition", var = "Combat" })
+				if activeSkill.skillTypes[SkillType.CreatesUndeadMinion] then
+					env.player.modDB:NewMod("Multiplier:SummonedUndeadMinion", "BASE", output[activeSkill.minion.minionData.limit], "Config", { type = "Condition", var = "Combat" })
+				end
 				minionCount[activeSkill.minion.minionData.limit] = true
 				t_insert(minionCount, activeSkill.minion.minionData.limit)
 			end
@@ -1835,9 +1838,10 @@ function calcs.perform(env, skipEHP)
 		-- More life recovery while on low life is not affected by flask effect (verified ingame).
 		-- Since this will be multiplied by the flask effect value below we have to counteract this by removing the flask effect from the value beforehand.
 		-- This is also the reason why this value needs a separate multiplier and cannot just be calculated into FlaskLifeRecovery.
-		local lowLifeFlaskRecMore = modDB:More(nil, "FlaskLifeRecoveryLowLife")
-		if lowLifeFlaskRecMore > 1 then
-			flaskTotal = flaskTotal * (lType == "life" and ((lowLifeFlaskRecMore - 1) / (1 + (effectInc) / 100)) + 1 or 1)
+		-- More mana recovery while on low mana is assumed to work the same way.
+		local lowPoolFlaskRecMore = modDB:More(nil, "Flask"..type.."RecoveryLow"..type)
+		if lowPoolFlaskRecMore > 1 then
+			flaskTotal = flaskTotal * ((lowPoolFlaskRecMore - 1) / (1 + (effectInc) / 100) + 1)
 		end
 
 		if not (modDB:Flag(nil, type.."FlaskDoesNotApply")) then

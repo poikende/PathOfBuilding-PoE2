@@ -1486,6 +1486,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 				item = nil
 			elseif item and item.type == "Charm" then
 				env.equippedCharms[item] = true
+				env.itemModDB.multipliers["EquippedCharm"] = (env.itemModDB.multipliers["EquippedCharm"] or 0) + 1
 				if slot.active then
 					env.charms[item] = true
 				end
