@@ -481,7 +481,7 @@ return {
 	},
 	{ label = "Boosted Attacks", bgCol = colorCodes.MAINHANDBG, haveOutput = "BoostedAttackUptimeRatio",
 		{ format = "{2:output:BoostedAttackHitEffect}", { breakdown = "BoostedAttackHitEffect"}, },
-		{ format = "{2:output:BoostedAttackAvgDmg}", { modName = "AncestralBoostDamage", cfg = "skill" }, { modName = "EmpoweredIncrease", cfg = "skill" } },
+		{ format = "{2:output:BoostedAttackAvgDmg}", { modName = { "AncestralBoostDamage", "BoostedDamage" }, cfg = "skill" }, { modName = "EmpoweredIncrease", cfg = "skill" } },
 		{ format = "{0:output:BoostedAttackUptimeRatio}%", { breakdown = "BoostedAttackUptimeRatio" }, },
 		{ format = "" },
 		{ format = "{2:output:BoostedAttackMaxHitEffect}", { modName = "ExertIncrease", cfg = "skill" }, { modName = "ExertAttackIncrease", cfg = "skill" }, },

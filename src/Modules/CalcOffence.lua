@@ -4049,16 +4049,22 @@ function calcs.offence(env, actor, activeSkill)
 		if globalOutput.BoostedAttackUptimeRatio > 0 and not globalOutput.BoostedAttackUptimeRatioCalculated then
 			local incBoostedAttacks = skillModList:Sum("INC", cfg, "AncestralBoostDamage")
 			local incAoEBoostedAttacks = skillModList:Sum("INC", cfg, "AncestralBoostAreaOfEffect")
+			local incBoostedSkills = skillModList:Sum("INC", cfg, "BoostedDamage")
+			local incAoEBoostedSkills = skillModList:Sum("INC", cfg, "BoostedAreaOfEffect")
 			if activeSkill.skillModList:Flag(nil, "Condition:WarcryMaxHit") then
 				skillModList:NewMod("Damage", "INC", incBoostedAttacks, "Ancestrally Boosted Attacks", ModFlag.Attack)
 				skillModList:NewMod("AreaOfEffect", "INC", incAoEBoostedAttacks, "Ancestrally Boosted Attacks")
+				skillModList:NewMod("Damage", "INC", incBoostedSkills, "Boosted Skills")
+				skillModList:NewMod("AreaOfEffect", "INC", incAoEBoostedSkills, "Boosted Skills")
 			else
 				skillModList:NewMod("Damage", "INC", incBoostedAttacks * globalOutput.BoostedAttackUptimeRatio / 100, "Uptime Scaled Ancestrally Boosted Attacks", ModFlag.Attack)
 				skillModList:NewMod("AreaOfEffect", "INC", incAoEBoostedAttacks * globalOutput.BoostedAttackUptimeRatio / 100, "Uptime Scaled Ancestrally Boosted AoE")
+				skillModList:NewMod("Damage", "INC", incBoostedSkills * globalOutput.BoostedAttackUptimeRatio / 100, "Uptime Scaled Boosted Skills")
+				skillModList:NewMod("AreaOfEffect", "INC", incAoEBoostedSkills * globalOutput.BoostedAttackUptimeRatio / 100, "Uptime Scaled Boosted AoE")
 			end
 			calcAreaOfEffect(skillModList, skillCfg, skillData, skillFlags, globalOutput, globalBreakdown)
 
-			globalOutput.BoostedAttackAvgDmg = calcLib.mod(skillModList, skillCfg, "AncestralBoostDamage")
+			globalOutput.BoostedAttackAvgDmg = calcLib.mod(skillModList, skillCfg, "AncestralBoostDamage", "BoostedDamage")
 			globalOutput.BoostedAttackHitEffect = globalOutput.BoostedAttackAvgDmg * globalOutput.BoostedAttackUptimeRatio / 100
 			globalOutput.BoostedAttackMaxHitEffect = globalOutput.BoostedAttackAvgDmg
 			if globalBreakdown then

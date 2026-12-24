@@ -2842,6 +2842,10 @@ local specialModList = {
 	-- Ancestrally Boosted
 	["ancestrally boosted attacks deal (%d+)%% increased damage"] = function(num) return { mod("AncestralBoostDamage", "INC", num, nil, ModFlag.Attack, 0) } end,
 	["(%d+)%% increased area of effect of ancestrally boosted attacks"] = function(num) return { mod("AncestralBoostAreaOfEffect", "INC", num, nil, ModFlag.Attack, 0) } end,
+	-- Boosted (any type of Boost)
+	["boosted skills deal (%d+)%% increased damage"] = function(num) return { mod("BoostedDamage", "INC", num) } end,
+	["boosted skills have (%d+)%% increased area of effect"] = function(num) return { mod("BoostedAreaOfEffect", "INC", num) } end,
+	["gain onslaught for %d+ seconds on killing blow with boosted skills"] = { flag("Condition:Onslaught", { type = "Condition", var = "KilledWithBoostedSkillRecently" }) },
 	["every second slam skill you use yourself is ancestrally boosted"] = {
 		flag("AncestralEmpowerment", { type = "SkillType", skillType = SkillType.Slam }),
 		flag("Condition:AncestrallyBoosted", { type = "SkillType", skillType = SkillType.Slam }),
